@@ -1,0 +1,7 @@
+agent-framework-core>=0.1.0
+openai>=1.99.0
+pydantic>=2,<3
+pydantic-settings>=2,<3
+azure-identity>=1,<2
+azure-ai-projects>=2.0.0b3
+typing_extensions>=4.0

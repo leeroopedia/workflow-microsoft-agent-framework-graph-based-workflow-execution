@@ -1,0 +1,33 @@
+# Graph-Based Workflow Execution Configuration
+# =============================================
+# This file defines default parameters for workflow execution.
+
+workflow:
+  # Maximum number of superstep iterations before the workflow engine halts.
+  # Prevents infinite loops in cyclic graphs.
+  max_iterations: 100
+
+  # Name shown in observability/logging output.
+  name: "graph-workflow"
+
+  # Enable checkpoint storage for durable state persistence.
+  # Set to true and configure storage_backend when running long-lived workflows.
+  checkpoint_enabled: false
+
+agents:
+  # Default model provider. Options: "azure_openai", "openai"
+  provider: "azure_openai"
+
+  # Azure OpenAI settings (used when provider is "azure_openai").
+  # Override via environment variables: AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_CHAT_DEPLOYMENT_NAME
+  azure_openai:
+    credential_type: "azure_cli"  # "azure_cli" or "api_key"
+
+  # OpenAI settings (used when provider is "openai").
+  # Override via environment variable: OPENAI_API_KEY
+  openai:
+    model_id: "gpt-4o"
+
+streaming:
+  # Whether to stream workflow events by default in the run scripts.
+  enabled: true
